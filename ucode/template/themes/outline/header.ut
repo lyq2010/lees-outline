@@ -12,10 +12,10 @@
 	const boardinfo = ubus.call('system', 'board') ?? {};
 	// uhttpd sends no Cache-Control, so a browser keeps a stylesheet by
 	// heuristic freshness (weeks for an old Last-Modified) without asking.
-	// Its mtime in the URL makes every deploy — package, sync or copy — a
-	// new URL.
+	// SDK packages normalize mtime, so it is not a release identity.
+	// Include the package version; keep mtime for local sync/copy deployments.
 	const css_file = blank_page ? 'login.css' : 'main.css';
-	const css_v = stat(`/www${media}/${css_file}`)?.mtime ?? 0;
+	const css_v = '{# PKG_VERSION #}-' + (stat(`/www${media}/${css_file}`)?.mtime ?? 0);
 	const rootsp = getspnam('root');
 	const root_pw_unset = (rootsp && rootsp.pwdp == '');
 
@@ -235,7 +235,9 @@
 		{% if (!blank_page): %}
 		<script src="{{ dispatcher.build_url('admin/translations', dispatcher.lang) }}"></script>
 		<script src="{{ resource }}/cbi.js"></script>
+		{% if (page_segs[0] == 'admin' && page_segs[1] == 'services' && page_segs[2] == 'openclash'): %}
 		<script src="{{ resource }}/compat-outline.js" data-luci-shell></script>
+		{% endif %}
 		{% endif %}
 	</head>
 
@@ -248,7 +250,6 @@
 			<div class="backdrop-coat"></div>
 		</div>
 		{% if (!blank_page): %}
-		<div id="outline-shell">
 
 		<div
 			id="sidebar"

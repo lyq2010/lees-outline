@@ -1,6 +1,6 @@
 {
   "name": "luci-theme-outline",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "ChatGPT-style LuCI theme for OpenWrt, built with Vite and TailwindCSS",
   "type": "module",
   "scripts": {

@@ -33,7 +33,7 @@ Outline делает LuCI вашего роутера похожим на **на
   <img src=".github/preview/hero.webp" alt="Вход Outline в светлой и тёмной теме" width="100%">
 </p>
 
-> 2.0.0 独立维护版，基于 [tickcount/luci-theme-outline v1.5.0](https://github.com/tickcount/luci-theme-outline/tree/v1.5.0)。保留上游许可证与版权；包含 OpenClash 兼容修复和主题简体中文资源，不含主题自主更新器。
+> 2.0.1 独立维护版，基于 [tickcount/luci-theme-outline v1.5.0](https://github.com/tickcount/luci-theme-outline/tree/v1.5.0)。保留上游许可证与版权；包含 OpenClash 兼容修复和主题简体中文资源，不含主题自主更新器。
 
 ## 🚀 Быстрый старт
 
@@ -170,11 +170,11 @@ Outline делает LuCI вашего роутера похожим на **на
 主题内没有更新器。一键安装器仅在手动执行时下载并校验发行包；也可从 Release 下载包和校验文件，核对 SHA256 后安装：
 
 ```sh
-apk add --allow-untrusted /tmp/luci-theme-outline-2.0.0-r1.apk
+apk add --allow-untrusted /tmp/luci-theme-outline-2.0.1-r1.apk
 ```
 
 卸载可使用 `apk del luci-theme-outline`，或使用主题设置中的移除功能。
-完整安装、备份及回滚方法见 [.dev/docs/release-2.0.0.md](.dev/docs/release-2.0.0.md)。
+完整安装、备份及回滚方法见 [.dev/docs/release-2.0.1.md](.dev/docs/release-2.0.1.md)。
 
 <details>
 <summary><b>Сборка из исходников</b></summary>

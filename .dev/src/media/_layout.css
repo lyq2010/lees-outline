@@ -274,8 +274,11 @@ a.sidebar-nav-parent {
 /* ── Main wrapper ─────────────────────────────────────────────────── */
 
 #main-wrapper {
-  /* The shell owns the viewport-height row; body-level app dialog hosts
-     are outside it and cannot consume the main wrapper's flex space. */
+  /* h-full (not stretch-derived): body wraps stray third-party children onto
+     a second flex line; the first line must always be exactly viewport-high
+     so those wrapped lines land offscreen. basis-full (not w-full) on mobile:
+     with the sidebar out of flow, a zero flex-basis would leave room for a
+     stray full-width sibling on the same line instead of forcing it to wrap. */
   @apply flex h-full min-w-0 flex-1 flex-col overflow-hidden max-md:basis-full;
 }
 

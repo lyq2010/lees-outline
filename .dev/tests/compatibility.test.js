@@ -3,6 +3,26 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
+test("CSS cache identity changes across releases with identical SDK timestamps", () => {
+  const header = readFileSync(
+    new URL("../../ucode/template/themes/outline/header.ut", import.meta.url),
+    "utf8",
+  );
+  function key(version, mtime) {
+    const statement = header
+      .replaceAll("{# PKG_VERSION #}", version)
+      .match(/const css_v = [^;]+;/)[0];
+    return new Function(
+      "stat",
+      "media",
+      "css_file",
+      statement + "; return css_v;",
+    )(() => ({ mtime }), "/luci-static/outline", "main.css");
+  }
+  assert.notEqual(key("2.0.0", 1777933845), key("2.0.1", 1777933845));
+  assert.notEqual(key("2.0.1", 1777933845), key("2.0.1", 1777933846));
+});
+
 test("native tab panes are initialized without claiming app-owned buttons", () => {
   let listener;
   const groups = [];

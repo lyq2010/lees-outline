@@ -14,7 +14,7 @@ LUCI_TITLE:=Outline - a ChatGPT-style LuCI theme for OpenWrt.
 LUCI_EXTRA_DEPENDS:=luci-base (>=0), rpcd-mod-ucode (>=0), ucode-mod-fs (>=0), ucode-mod-uci (>=0)
 LUCI_PKGARCH:=all
 
-PKG_VERSION:=2.0.0
+PKG_VERSION:=2.0.1
 PKG_RELEASE:=1
 PKG_LICENSE:=Apache-2.0
 

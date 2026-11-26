@@ -1,0 +1,10 @@
+/* OpenClash portals modal-only .oc hosts into body and leaves the editor
+   host there after closing. Keep their fixed overlays, but do not let the
+   empty host take a flex item slot in Outline's original body layout. */
+body:is(
+    [data-page="admin-services-openclash"],
+    [data-page^="admin-services-openclash-"]
+  )
+  > .oc:has(> #config-editor-overlay, > .config-upload-model-overlay) {
+  display: contents;
+}

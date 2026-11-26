@@ -7,7 +7,6 @@
       </div>{# /maincontent #}
     </div>{# /content-card #}
     </div>{# /main-wrapper #}
-    </div>{# /outline-shell #}
 
     <script>
       window.OutlineSidebar = null;

@@ -134,7 +134,13 @@
           else if (id != "outline-status") el.remove();
         };
         text("outline-title", auth.title || host);
-        text("outline-status", auth.redirecting);
+        text(
+          "outline-status",
+          auth.redirecting ||
+            (/^zh(?:-|$)/i.test(navigator.language)
+              ? "正在跳转"
+              : "Redirecting"),
+        );
         /* The shimmer's phase follows the clock (1.8s, login.css), so the
            login's "Redirecting" carries it on instead of restarting. */
         var shimmer = document.getElementById("outline-status");

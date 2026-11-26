@@ -18,6 +18,15 @@ msgstr "登录以管理 %s %s。"
 msgid "Redirecting"
 msgstr "正在跳转"
 
+msgid "Use the password of the router's root account."
+msgstr "请使用路由器 root 账户的密码。"
+
+msgid "You'll stay signed in until you log out."
+msgstr "登录状态将保持至您主动退出。"
+
+msgid "Outline Theme"
+msgstr "Outline 主题"
+
 msgid "No password is set yet: continue, then set one under System › Administration."
 msgstr "尚未设置密码：登录后请前往“系统 › 管理权”设置密码。"
 

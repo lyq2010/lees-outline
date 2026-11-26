@@ -47,3 +47,45 @@ test("LMO output uses LuCI's hash and sorted binary index", () => {
       assert.equal(data.subarray(start, start + length).toString(), "强调色");
   }
 });
+
+test("login markup has no untranslated prose or accessible labels", () => {
+  const folder = new URL(
+    "../../ucode/template/themes/outline/",
+    import.meta.url,
+  );
+  const brands = new Set(["LuCI", "aemeath.eu"]);
+  for (const name of readdirSync(folder).filter((name) =>
+    name.endsWith(".ut"),
+  )) {
+    const markup = readFileSync(new URL(name, folder), "utf8")
+      .replace(/\{#[\s\S]*?#\}/g, "")
+      .replace(/\{%[\s\S]*?%\}/g, "")
+      .replace(/\{\{[\s\S]*?\}\}/g, "")
+      .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+    for (const [, raw] of markup.matchAll(/>([^<>]+)</g)) {
+      const text = raw.trim();
+      if (/[A-Za-z]/.test(text))
+        assert(brands.has(text), `${name}: untranslated visible text: ${text}`);
+    }
+    for (const [, text] of markup.matchAll(
+      /(?:aria-label|placeholder|title)="([^"]+)"/g,
+    ))
+      assert(!/[A-Za-z]/.test(text), `${name}: untranslated label: ${text}`);
+  }
+});
+
+test("welcome tips and static redirect fallback have Chinese messages", () => {
+  for (const key of [
+    "Use the password of the router's root account.",
+    "You'll stay signed in until you log out.",
+    "Outline Theme",
+  ]) {
+    assert(catalog.has(key), `Missing welcome translation: ${key}`);
+    assert(/[\u4e00-\u9fff]/.test(catalog.get(key)));
+  }
+  const root = readFileSync(
+    new URL("../../root/www/outline.html", import.meta.url),
+    "utf8",
+  );
+  assert(root.includes(JSON.stringify(catalog.get("Redirecting"))));
+});
