@@ -24,10 +24,10 @@
 先备份配置，保留正在使用版本的 APK/IPK。通过 SSH 登录目标路由器后手动执行：
 
 ```sh
-wget -qO- https://raw.githubusercontent.com/lyq2010/lees-outline/v2.0.0/install.sh | sh
+wget -qO- https://raw.githubusercontent.com/lyq2010/lees-outline/master/install.sh | sh
 ```
 
-安装器选择原生 APK 或 opkg，下载本项目对应的 2.0.0 包，使用同一 Release 的 SHA256 清单核验，校验失败不安装；不使用第三方下载镜像。SHA256 用于核对下载完整性，未签名 APK 的本次本地安装使用 `--allow-untrusted`，不更改系统信任库。安装后重新打开 LuCI；简体中文位于“系统 › 系统 › 语言和界面”。
+安装器选择原生 APK 或 opkg，每次手动执行读取最新正式 Release 的 SHA256 清单，解析对应安装包与版本，再锁定该版本的标签地址下载。后续主题发布无需修改安装脚本；校验清单缺失、重复、文件名异常或 SHA256 不符时停止，不使用第三方下载镜像。SHA256 用于核对下载完整性，未签名 APK 的本次本地安装使用 `--allow-untrusted`，不更改系统信任库。安装后重新打开 LuCI；简体中文位于“系统 › 系统 › 语言和界面”。主题没有后台自动检查、下载或安装任务。
 
 ## 手动安装与回滚
 

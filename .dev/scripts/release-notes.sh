@@ -61,10 +61,10 @@ cat <<EOF
 在路由器上手动安装或升级（OpenWrt 24.10 / opkg 或 25.12 / apk）。脚本自动选择格式，先核对发行包 SHA256，再安装：
 
 \`\`\`sh
-wget -qO- https://raw.githubusercontent.com/$REPO/$TAG/install.sh | sh
+wget -qO- https://raw.githubusercontent.com/$REPO/master/install.sh | sh
 \`\`\`
 
-主题没有自主更新功能。也可从本 Release 下载对应安装包和 sha256sums.txt，核验后通过 LuCI 软件包页面上传安装。保留现有主题设置。
+脚本每次手动运行获取最新正式版并验证 SHA256，不固定版本；主题没有后台自主更新功能。也可从本 Release 下载对应安装包和 sha256sums.txt，核验后通过 LuCI 软件包页面上传安装。保留现有主题设置。
 
 基于 [tickcount/luci-theme-outline v1.5.0](https://github.com/tickcount/luci-theme-outline/tree/v1.5.0)，保留 Apache-2.0 许可证与上游版权声明。OpenClash 修复按行为处理，没有版本号限制；实测范围和安装回滚说明见仓库文档。
 EOF

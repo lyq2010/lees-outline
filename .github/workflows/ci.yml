@@ -111,5 +111,4 @@ jobs:
         run: |
           v="$(sed -n 's/^PKG_VERSION:=//p' Makefile)"
           grep -q "\"version\": \"$v\"" .dev/package.json
-          grep -q "^VERSION=$v$" install.sh
           echo "Version $v"

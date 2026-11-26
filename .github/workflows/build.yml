@@ -33,11 +33,6 @@ jobs:
           v="$(sed -n 's/^PKG_VERSION:=//p' Makefile)"
           grep -q "\"version\": \"$v\"" .dev/package.json ||
             { echo "::error::.dev/package.json version differs from the Makefile ($v)"; exit 1; }
-          grep -q "^VERSION=$v$" install.sh ||
-            { echo "::error::install.sh version differs from the Makefile ($v)"; exit 1; }
-          r="$(sed -n 's/^PKG_RELEASE:=//p' Makefile)"
-          grep -q "^RELEASE=$r$" install.sh ||
-            { echo "::error::install.sh release differs from the Makefile ($r)"; exit 1; }
           if [ "${GITHUB_REF_TYPE}" = tag ] && [ "${GITHUB_REF_NAME}" != "v$v" ]; then
             echo "::error::Tag ${GITHUB_REF_NAME} does not match the package version v$v"
             exit 1
