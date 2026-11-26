@@ -1,0 +1,484 @@
+# Simplified Chinese translations for the Outline theme.
+# Licensed under the Apache License, Version 2.0.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Status delayed; retrying…"
+msgstr "状态更新延迟，正在重试…"
+
+msgid "Welcome to %s"
+msgstr "欢迎使用 %s"
+
+msgid "Log in to manage %s %s."
+msgstr "登录以管理 %s %s。"
+
+msgid "Redirecting"
+msgstr "正在跳转"
+
+msgid "No password is set yet: continue, then set one under System › Administration."
+msgstr "尚未设置密码：登录后请前往“系统 › 管理权”设置密码。"
+
+msgid "%s is %s; the limit is %s."
+msgstr "%s 为 %s；上限为 %s。"
+
+msgid "%s theme copied"
+msgstr "已复制%s主题"
+
+msgid "%s theme imported"
+msgstr "已导入%s主题"
+
+msgid "A CSS font-family list. The font must be installed on the device viewing LuCI; otherwise Geist is used."
+msgstr "CSS font-family 字体列表。字体须安装在查看 LuCI 的设备上，否则使用 Geist。"
+
+msgid "Accent"
+msgstr "强调色"
+
+msgid "Adjust the base size used for code, logs and config editors"
+msgstr "调整代码、日志和配置编辑器的基础字号"
+
+msgid "Adjust the base size used for pages"
+msgstr "调整页面内容的基础字号"
+
+msgid "Adjust the base size used for the LuCI interface"
+msgstr "调整 LuCI 界面的基础字号"
+
+msgid "Advanced"
+msgstr "高级"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Another operation is still running."
+msgstr "另一个操作仍在进行中。"
+
+msgid "App icon"
+msgstr "应用图标"
+
+msgid "Automatic"
+msgstr "自动"
+
+msgid "Backdrop"
+msgstr "背景图"
+
+msgid "Background"
+msgstr "背景"
+
+msgid "Bar"
+msgstr "顶栏"
+
+msgid "Behind the whole window, blurred under the page colour"
+msgstr "显示在整个窗口后方，并在页面底色下模糊处理"
+
+msgid "Black"
+msgstr "黑色"
+
+msgid "Blue"
+msgstr "蓝色"
+
+msgid "Blur"
+msgstr "模糊"
+
+msgid "Brand"
+msgstr "品牌外观"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Center"
+msgstr "居中"
+
+msgid "Choose a theme, colors, and font for each"
+msgstr "分别选择主题、颜色和字体"
+
+msgid "Clear"
+msgstr "清除"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Code font"
+msgstr "代码字体"
+
+msgid "Code font size"
+msgstr "代码字号"
+
+msgid "Color"
+msgstr "颜色"
+
+msgid "Connection attempt failed"
+msgstr "连接失败"
+
+msgid "Content font"
+msgstr "正文字体"
+
+msgid "Content font size"
+msgstr "正文字号"
+
+msgid "Content width"
+msgstr "内容宽度"
+
+msgid "Continue"
+msgstr "继续"
+
+msgid "Contrast"
+msgstr "对比度"
+
+msgid "Copy %s theme"
+msgstr "复制%s主题"
+
+msgid "Could not copy to the clipboard"
+msgstr "无法复制到剪贴板"
+
+msgid "Could not upload %s: %s"
+msgstr "无法上传 %s：%s"
+
+msgid "Couldn’t import %s theme"
+msgstr "无法导入%s主题"
+
+msgid "Custom"
+msgstr "自定义"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Dark Mode"
+msgstr "深色模式"
+
+msgid "Dark theme"
+msgstr "深色主题"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "Deleting leftover files…"
+msgstr "正在清理残留文件…"
+
+msgid "Design"
+msgstr "主题样式"
+
+msgid "Device unreachable!"
+msgstr "无法连接设备！"
+
+msgid "Docked"
+msgstr "停靠"
+
+msgid "Docked, floating on the page, or the page inset"
+msgstr "停靠、悬浮在页面上，或将页面内嵌"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Earlier"
+msgstr "更早"
+
+msgid "Fill"
+msgstr "填充"
+
+msgid "Fit"
+msgstr "适应"
+
+msgid "Floating"
+msgstr "悬浮"
+
+msgid "Floating pills, or a bar along the top"
+msgstr "悬浮胶囊，或横跨顶部的导航栏"
+
+msgid "Font"
+msgstr "字体"
+
+msgid "Foreground"
+msgstr "前景"
+
+msgid "Generating the icons…"
+msgstr "正在生成图标…"
+
+msgid "Go to firmware upgrade..."
+msgstr "前往固件升级…"
+
+msgid "Go to password configuration..."
+msgstr "前往密码设置…"
+
+msgid "Green"
+msgstr "绿色"
+
+msgid "Hue"
+msgstr "色相"
+
+msgid "Import %s theme"
+msgstr "导入%s主题"
+
+msgid "Import theme"
+msgstr "导入主题"
+
+msgid "Inset"
+msgstr "内嵌"
+
+msgid "Install reviewed local packages manually."
+msgstr "请手动安装经过核验的本地安装包。"
+
+msgid "Installed fonts"
+msgstr "已安装的字体"
+
+msgid "Invalid username and/or password! Please try again."
+msgstr "用户名或密码无效，请重试。"
+
+msgid "JavaScript required!"
+msgstr "需要启用 JavaScript！"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "Light Mode"
+msgstr "浅色模式"
+
+msgid "Light theme"
+msgstr "浅色主题"
+
+msgid "Loading view…"
+msgstr "正在加载页面…"
+
+msgid "Log in"
+msgstr "登录"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Maximum width of the page content"
+msgstr "页面内容的最大宽度"
+
+msgid "Medium"
+msgstr "中等"
+
+msgid "Mode"
+msgstr "模式"
+
+msgid "Navbar"
+msgstr "顶部导航"
+
+msgid "Navigation"
+msgstr "导航"
+
+msgid "Neither opkg nor apk was found on this router."
+msgstr "此路由器未找到 opkg 或 apk。"
+
+msgid "No changes to settings will be stored and are lost after rebooting. This mode should only be used to install a firmware upgrade"
+msgstr "当前模式下的设置不会保存，重启后将丢失；此模式仅用于安装固件升级。"
+
+msgid "No entries available"
+msgstr "没有可用条目"
+
+msgid "No password set!"
+msgstr "尚未设置密码！"
+
+msgid "None"
+msgstr "无"
+
+msgid "Off"
+msgstr "关"
+
+msgid "On"
+msgstr "开"
+
+msgid "Orange"
+msgstr "橙色"
+
+msgid "Outline"
+msgstr "Outline"
+
+msgid "Outline %s"
+msgstr "Outline %s"
+
+msgid "Outline (theme default) · wears the accent"
+msgstr "Outline（默认主题）· 使用强调色"
+
+msgid "Page colour over it"
+msgstr "覆盖图片的页面底色"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "Paste a theme string copied from another router (outline-theme-v1:…) or from Codex (codex-theme-v1:…)."
+msgstr "粘贴从其他路由器复制的主题字符串（outline-theme-v1:…）或 Codex 主题字符串（codex-theme-v1:…）。"
+
+msgid "Picture"
+msgstr "图片"
+
+msgid "Pills"
+msgstr "胶囊"
+
+msgid "Pink"
+msgstr "粉色"
+
+msgid "Position"
+msgstr "位置"
+
+msgid "Purple"
+msgstr "紫色"
+
+msgid "Reduce animations or match your system"
+msgstr "减少动画，或跟随系统设置"
+
+msgid "Reduce motion"
+msgstr "减弱动态效果"
+
+msgid "Regular"
+msgstr "常规"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Remove Outline completely"
+msgstr "彻底移除 Outline"
+
+msgid "Remove Outline completely?"
+msgstr "彻底移除 Outline？"
+
+msgid "Remove everything"
+msgstr "全部移除"
+
+msgid "Removing Outline completely"
+msgstr "正在彻底移除 Outline"
+
+msgid "Removing the package…"
+msgstr "正在移除安装包…"
+
+msgid "Reset to default"
+msgstr "恢复默认"
+
+msgid "Reveal/hide password"
+msgstr "显示或隐藏密码"
+
+msgid "Same as UI font"
+msgstr "与界面字体相同"
+
+msgid "Same as the logo"
+msgstr "与 Logo 相同"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Semibold"
+msgstr "半粗体"
+
+msgid "Separate light and dark modes"
+msgstr "分别设置浅色与深色模式"
+
+msgid "Show installed fonts…"
+msgstr "查看已安装的字体…"
+
+msgid "Sidebar"
+msgstr "侧边栏"
+
+msgid "Sidebar and sign-in page"
+msgstr "侧边栏和登录页"
+
+msgid "Stretch"
+msgstr "拉伸"
+
+msgid "Switching LuCI back to Bootstrap…"
+msgstr "正在将 LuCI 切回 Bootstrap…"
+
+msgid "System"
+msgstr "系统"
+
+msgid "System running in recovery (initramfs) mode."
+msgstr "系统正以恢复模式（initramfs）运行。"
+
+msgid "Tab, home screen and app · every size is made from one picture"
+msgstr "浏览器标签页、主屏幕和应用图标 · 从一张图片生成全部尺寸"
+
+msgid "The browser did not allow reading installed fonts."
+msgstr "浏览器未允许读取已安装的字体。"
+
+msgid "The image could not be read"
+msgstr "无法读取图片"
+
+msgid "The image could not be rendered"
+msgstr "无法渲染图片"
+
+msgid "The operation could not be started."
+msgstr "无法启动此操作。"
+
+msgid "The operation failed (%s)."
+msgstr "操作失败（%s）。"
+
+msgid "The package manager could not remove the package. See the log below."
+msgstr "软件包管理器无法移除此安装包，请查看下方日志。"
+
+msgid "The settings service did not answer. Reload the page; if it persists, restart rpcd."
+msgstr "设置服务没有响应。请重新打开页面；若问题持续，请重启 rpcd。"
+
+msgid "The theme, its settings and every uploaded image are deleted. This cannot be undone."
+msgstr "主题、设置和所有已上传的图片均会删除，此操作无法撤销。"
+
+msgid "The theme, its settings and uploaded images; LuCI goes back to Bootstrap"
+msgstr "移除主题、设置和已上传的图片，并将 LuCI 切回 Bootstrap"
+
+msgid "Theme"
+msgstr "主题"
+
+msgid "There is no password set on this router. Please configure a root password to protect the web interface."
+msgstr "此路由器尚未设置密码，请设置 root 密码以保护 Web 管理界面。"
+
+msgid "Tile"
+msgstr "平铺"
+
+msgid "Type to filter…"
+msgstr "输入以筛选…"
+
+msgid "UI font size"
+msgstr "界面字号"
+
+msgid "UI font style"
+msgstr "界面字重"
+
+msgid "Unable to save the appearance settings: %s"
+msgstr "无法保存外观设置：%s"
+
+msgid "Uninstalling Outline"
+msgstr "正在卸载 Outline"
+
+msgid "Upload"
+msgstr "上传"
+
+msgid "Upload a PNG, JPG or WebP picture"
+msgstr "上传 PNG、JPG 或 WebP 图片"
+
+msgid "Upload an SVG, PNG, JPG or WebP picture"
+msgstr "上传 SVG、PNG、JPG 或 WebP 图片"
+
+msgid "Upload failed"
+msgstr "上传失败"
+
+msgid "Upload failed (HTTP %s)"
+msgstr "上传失败（HTTP %s）"
+
+msgid "Uploading…"
+msgstr "正在上传…"
+
+msgid "Use a PNG, JPG or WebP picture."
+msgstr "请使用 PNG、JPG 或 WebP 图片。"
+
+msgid "Use an SVG, PNG, JPG or WebP picture."
+msgstr "请使用 SVG、PNG、JPG 或 WebP 图片。"
+
+msgid "Use custom font value…"
+msgstr "使用自定义字体值…"
+
+msgid "Visual style"
+msgstr "视觉样式"
+
+msgid "White"
+msgstr "白色"
+
+msgid "Yellow"
+msgstr "黄色"
+
+msgid "You must enable JavaScript in your browser or LuCI will not work properly."
+msgstr "必须在浏览器中启用 JavaScript，LuCI 才能正常运行。"
+
+msgid "no answer from the router"
+msgstr "路由器没有响应"

@@ -1,6 +1,6 @@
 # Builds luci-theme-outline with the OpenWrt SDK.
 #   docker build -f .dev/build/Dockerfile --build-arg SDK_IMAGE=itdoginfo/openwrt-sdk-ipk:24.10.6 .
-# The assets in htdocs/ are built by pnpm first and committed; the SDK only
+# The assets in htdocs/ and the bundled LMO are built by pnpm first; the SDK only
 # packs files, so the package is the same on every arch. The context is the
 # repository root; .dockerignore lets in only what the package ships.
 ARG SDK_IMAGE=itdoginfo/openwrt-sdk-ipk:24.10.6
@@ -11,6 +11,7 @@ COPY Makefile /builder/package/feeds/luci/luci-theme-outline/Makefile
 COPY htdocs /builder/package/feeds/luci/luci-theme-outline/htdocs
 COPY root /builder/package/feeds/luci/luci-theme-outline/root
 COPY ucode /builder/package/feeds/luci/luci-theme-outline/ucode
+COPY LICENSE /builder/package/feeds/luci/luci-theme-outline/root/usr/share/licenses/luci-theme-outline/LICENSE
 
 # The SDK's default config builds every kernel module and every package in the
 # feeds; turn that off and select only this package (it ships templates and

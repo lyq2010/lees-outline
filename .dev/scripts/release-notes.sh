@@ -11,7 +11,7 @@
 set -eu
 
 TAG="${1:?usage: release-notes.sh <tag> [owner/repo]}"
-REPO="${2:-tickcount/luci-theme-outline}"
+REPO="${2:-lyq2010/lees-outline}"
 
 git rev-parse -q --verify "$TAG^{commit}" >/dev/null || {
 	echo "release-notes: no tag $TAG" >&2
@@ -19,6 +19,8 @@ git rev-parse -q --verify "$TAG^{commit}" >/dev/null || {
 }
 # The previous release: the nearest older tag, or PREV_TAG when a tag was never published.
 PREV="${PREV_TAG:-$(git describe --tags --abbrev=0 --match 'v[0-9]*' "$TAG^" 2>/dev/null || true)}"
+# This independent repository's first release compares with the upstream baseline.
+[ -n "$PREV" ] || PREV=f220251349674a84dbfe912e961b12b6bcb8b9a1
 if [ -n "$PREV" ] && ! git rev-parse -q --verify "$PREV^{commit}" >/dev/null; then
 	echo "release-notes: no tag $PREV" >&2
 	exit 1
@@ -54,15 +56,17 @@ if [ -n "$points" ]; then
 	printf "## What’s new\n\n%s\n\n" "$points"
 fi
 cat <<EOF
-## Install
+## 安装
 
-Install or upgrade on the router (OpenWrt 24.10 with opkg, or 25.12 with apk):
+在路由器上手动安装或升级（OpenWrt 24.10 / opkg 或 25.12 / apk）。脚本自动选择格式，先核对发行包 SHA256，再安装：
 
 \`\`\`sh
-wget -qO- https://raw.githubusercontent.com/$REPO/master/install.sh | sh
+wget -qO- https://raw.githubusercontent.com/$REPO/$TAG/install.sh | sh
 \`\`\`
 
-Or update from LuCI → System › System › Language and Style.
+主题没有自主更新功能。也可从本 Release 下载对应安装包和 sha256sums.txt，核验后通过 LuCI 软件包页面上传安装。保留现有主题设置。
+
+基于 [tickcount/luci-theme-outline v1.5.0](https://github.com/tickcount/luci-theme-outline/tree/v1.5.0)，保留 Apache-2.0 许可证与上游版权声明。OpenClash 修复按行为处理，没有版本号限制；实测范围和安装回滚说明见仓库文档。
 EOF
 if [ -n "$PREV" ]; then
 	printf '\n**Full Changelog**: https://github.com/%s/compare/%s...%s\n' "$REPO" "$PREV" "$TAG"

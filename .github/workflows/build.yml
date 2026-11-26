@@ -2,8 +2,7 @@ name: Build packages
 
 # A tag vX.Y.Z builds luci-theme-outline as .ipk (OpenWrt 24.10, opkg) and .apk
 # (OpenWrt 25.12, apk) with the OpenWrt SDK and publishes a GitHub release with
-# both packages, sha256sums.txt and manifest.json (what install.sh and the
-# Package page read first). htdocs/ is not in git: the assets job builds it
+# both packages, sha256sums.txt and manifest.json. htdocs/ is not in git: the assets job builds it
 # once and both packages pack that same build. The release notes list what
 # changed since the previous tag, from the commits (.dev/scripts/release-notes.sh).
 # Run it by hand to get the packages as workflow artifacts only.
@@ -34,6 +33,11 @@ jobs:
           v="$(sed -n 's/^PKG_VERSION:=//p' Makefile)"
           grep -q "\"version\": \"$v\"" .dev/package.json ||
             { echo "::error::.dev/package.json version differs from the Makefile ($v)"; exit 1; }
+          grep -q "^VERSION=$v$" install.sh ||
+            { echo "::error::install.sh version differs from the Makefile ($v)"; exit 1; }
+          r="$(sed -n 's/^PKG_RELEASE:=//p' Makefile)"
+          grep -q "^RELEASE=$r$" install.sh ||
+            { echo "::error::install.sh release differs from the Makefile ($r)"; exit 1; }
           if [ "${GITHUB_REF_TYPE}" = tag ] && [ "${GITHUB_REF_NAME}" != "v$v" ]; then
             echo "::error::Tag ${GITHUB_REF_NAME} does not match the package version v$v"
             exit 1
@@ -68,14 +72,23 @@ jobs:
       - name: Build
         run: |
           pnpm install --frozen-lockfile
+          pnpm format:check
           pnpm build
           pnpm test
+
+      - name: Check installation and package scripts
+        working-directory: .
+        run: |
+          shellcheck -S warning install.sh root/usr/libexec/outline/job root/usr/libexec/outline/root-page root/usr/libexec/outline/brand-prune root/etc/uci-defaults/30_luci-theme-outline .dev/scripts/*.sh
+          sh .dev/tests/install.test.sh
 
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
-          name: htdocs
-          path: htdocs/
+          name: theme-assets
+          path: |
+            htdocs/
+            root/usr/lib/lua/luci/i18n/*.lmo
           if-no-files-found: error
           retention-days: 7
 
@@ -95,11 +108,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Download htdocs
+      - name: Download web assets and bundled translations
         uses: actions/download-artifact@v4
         with:
-          name: htdocs
-          path: htdocs
+          name: theme-assets
+          path: .
 
       - name: Build the ${{ matrix.type }} with the OpenWrt SDK
         env:
@@ -143,9 +156,8 @@ jobs:
           path: release
           merge-multiple: true
 
-      # manifest.json: what install.sh and the Outline section in LuCI
-      # read first -- served from the CDN (no API rate limit) and carrying a
-      # sha256 per package, which both verify before installing.
+      # The manifest and checksums describe these release assets.
+      # The manually invoked installer verifies sha256sums.txt before installing.
       - name: Checksums and manifest
         working-directory: release
         run: |

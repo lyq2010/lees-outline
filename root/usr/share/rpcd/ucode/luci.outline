@@ -81,7 +81,7 @@ function ensure_config(c) {
 	if (!access('/etc/config/outline'))
 		writefile('/etc/config/outline', '');
 	c.load(CONF);
-	for (let s in [ 'appearance', 'light', 'dark', 'updates', 'branding' ])
+	for (let s in [ 'appearance', 'light', 'dark', 'branding' ])
 		if (!c.get(CONF, s))
 			c.set(CONF, s, s == 'light' || s == 'dark' ? 'theme' : s);
 }
@@ -99,32 +99,6 @@ function theme_state() {
 	return {
 		version: pkg_version(THEME_PKG),
 		active: cursor().get('luci', 'main', 'mediaurlbase') == THEME_MEDIA
-	};
-}
-
-/* ── Automatic updates ──
-   One line in root's crontab runs `job auto`; the interval is the cron
-   schedule itself, so nothing has to remember when it last ran. The time is
-   picked at random once (03:00-05:59, any minute) so routers do not all ask
-   GitHub at the same moment, then kept. */
-
-const CRON = '/etc/crontabs/root';
-const CRON_CMD = '/usr/libexec/outline/job auto';
-const INTERVALS = [ 'daily', 'weekly', 'monthly' ];
-
-function cron_has_line() {
-	return index(readfile(CRON) ?? '', CRON_CMD) >= 0;
-}
-
-function auto_state() {
-	const c = cursor();
-	c.load(CONF);
-	const u = section(c, 'updates');
-	return {
-		enabled: u.auto == '1' && cron_has_line(),
-		interval: index(INTERVALS, u.interval) >= 0 ? u.interval : 'weekly',
-		hour: +(u.hour ?? 4), minute: +(u.minute ?? 0),
-		weekday: +(u.weekday ?? 0), monthday: +(u.monthday ?? 1)
 	};
 }
 
@@ -254,13 +228,10 @@ const methods = {
 				config: {
 					appearance: section(c, 'appearance'),
 					light: section(c, 'light'),
-					dark: section(c, 'dark'),
-					updates: section(c, 'updates')
+					dark: section(c, 'dark')
 				},
 				theme: theme_state(),
 				system: { pkg_manager: pkg_manager(), release: d.release, target: d.target, arch: d.arch },
-				updates: read_json(`${RUN_DIR}/updates.json`),
-				auto: auto_state(),
 				job: job
 			};
 		}
@@ -296,58 +267,20 @@ const methods = {
 		}
 	},
 
-	set_auto_update: {
-		args: { enable: false, interval: '' },
-		call: function(req) {
-			const interval = v_enum(req.args.interval, INTERVALS, null);
-			if (!interval) return { error: 'invalid interval' };
-
-			const c = cursor();
-			ensure_config(c);
-			if (c.get(CONF, 'updates', 'minute') == null) {
-				const r = readfile('/dev/urandom', 4) ?? '\0\0\0\0';
-				c.set(CONF, 'updates', 'minute', `${ord(r, 0) % 60}`);
-				c.set(CONF, 'updates', 'hour', `${3 + ord(r, 1) % 3}`);
-				c.set(CONF, 'updates', 'weekday', `${ord(r, 2) % 7}`);
-				c.set(CONF, 'updates', 'monthday', `${1 + ord(r, 3) % 28}`);
-			}
-			c.set(CONF, 'updates', 'auto', req.args.enable ? '1' : '0');
-			c.set(CONF, 'updates', 'interval', interval);
-			if (!c.commit(CONF)) return { error: 'cannot commit' };
-
-			const u = section(c, 'updates');
-			const spec = {
-				daily: `${u.minute} ${u.hour} * * *`,
-				weekly: `${u.minute} ${u.hour} * * ${u.weekday}`,
-				monthly: `${u.minute} ${u.hour} ${u.monthday} * *`
-			}[interval];
-
-			/* Rewrite only our line; every other entry stays as it was. */
-			let lines = filter(split(readfile(CRON) ?? '', '\n'), (l) => l != '' && index(l, CRON_CMD) < 0);
-			if (req.args.enable)
-				push(lines, `${spec} ${CRON_CMD} >/dev/null 2>&1`);
-			if (writefile(CRON, length(lines) ? join('\n', lines) + '\n' : '') == null)
-				return { error: 'cannot write ' + CRON };
-			system('/etc/init.d/cron enable >/dev/null 2>&1; /etc/init.d/cron restart >/dev/null 2>&1');
-
-			return { result: true, auto: auto_state() };
-		}
-	},
-
 	/* Starts the detached worker. Only fixed words reach the shell. */
 	job_start: {
 		args: { action: '' },
 		call: function(req) {
-			const action = v_enum(req.args.action, [ 'check', 'update', 'uninstall', 'purge' ], null);
+			const action = v_enum(req.args.action, [ 'uninstall', 'purge' ], null);
 			if (!action) return { error: 'invalid' };
-			if (!pkg_manager() && action != 'check') return { error: 'no_pkg_manager' };
+			if (!pkg_manager()) return { error: 'no_pkg_manager' };
 
 			const job = job_state();
 			if (job && job.state == 'running') return { error: 'busy' };
 
 			if (!access(RUN_DIR)) mkdir(RUN_DIR, 0700);
 			const id = `${time()}`;
-			writefile(`${RUN_DIR}/job.json`, sprintf('%J', { id: id, action: action, state: 'running', step: 'resolve', error: '' }));
+			writefile(`${RUN_DIR}/job.json`, sprintf('%J', { id: id, action: action, state: 'running', step: 'deactivate', error: '' }));
 			writefile(`${RUN_DIR}/job.log`, '');
 			system(`${JOB} ${action} ${id} </dev/null >/dev/null 2>&1 &`);
 			return { result: true, id: id };

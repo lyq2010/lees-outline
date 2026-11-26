@@ -2,7 +2,7 @@
 /* System › System › Language and Style: the Outline theme's own settings
    under the tab's card while the Design field says Outline -- picked there,
    they are right there: the package first, as the "Outline" section --
-   updates, automatic updates, removal (outline/package.js) -- then
+   local version and removal (outline/package.js) -- then
    Appearance (outline/appearance.js). The theme has no menu entry of its
    own.
 

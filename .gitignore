@@ -5,6 +5,7 @@
 # packages), dist/ holds the packages from .dev/scripts/build-packages.sh
 /htdocs/
 /dist/
+/root/usr/lib/lua/luci/i18n/*.lmo
 
 # Environment secrets (host, SSH keys)
 .dev/.env

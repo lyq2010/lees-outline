@@ -232,8 +232,11 @@
 		{% if (css): %}
 		<style data-luci-shell>{{ css }}</style>
 		{% endif %}
+		{% if (!blank_page): %}
 		<script src="{{ dispatcher.build_url('admin/translations', dispatcher.lang) }}"></script>
 		<script src="{{ resource }}/cbi.js"></script>
+		<script src="{{ resource }}/compat-outline.js" data-luci-shell></script>
+		{% endif %}
 	</head>
 
 	<body class="lang_{{ dispatcher.lang }}" data-page="{{ entityencode(page, true) }}" data-asset-version="{# PKG_VERSION #}"{% if (length(patch_all)): %} data-patches="{{ entityencode(join(' ', patch_all), true) }}"{% endif %}>
@@ -245,6 +248,7 @@
 			<div class="backdrop-coat"></div>
 		</div>
 		{% if (!blank_page): %}
+		<div id="outline-shell">
 
 		<div
 			id="sidebar"

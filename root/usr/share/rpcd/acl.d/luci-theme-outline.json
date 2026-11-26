@@ -10,12 +10,7 @@
     "write": {
       "uci": ["outline"],
       "ubus": {
-        "luci.outline": [
-          "activate",
-          "job_start",
-          "brand_upload",
-          "set_auto_update"
-        ]
+        "luci.outline": ["activate", "job_start", "brand_upload"]
       },
       "file": {
         "/tmp/outline-brand.upload": ["write"]

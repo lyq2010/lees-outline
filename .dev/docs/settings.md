@@ -2,8 +2,8 @@
 
 The theme ships its own settings, with no menu entry of their own: in
 System › System › **Language and Style**, under the Design field while it
-says Outline -- the **Outline** section (the package: updates, automatic
-updates, removal), then **Appearance** (with the brand pictures and the
+says Outline -- the **Outline** section (the installed version and
+removal), then **Appearance** (with the brand pictures and the
 backdrop).
 
 ## Files
@@ -11,7 +11,7 @@ backdrop).
 | Path                                                | Role                                                               |
 | --------------------------------------------------- | ------------------------------------------------------------------ |
 | `.dev/src/resource/outline/appearance.js`           | Appearance: state, page-only preview, Save/Reset (`load`/`create`) |
-| `.dev/src/resource/outline/package.js`              | the Outline section: release check, update, schedule, purge        |
+| `.dev/src/resource/outline/package.js`              | the Outline section: installed version and purge                   |
 | `.dev/src/resource/patches/admin-system-system.js`  | both, embedded in System › Language and Style                      |
 | `.dev/src/resource/outline/brand.js`                | Its brand pictures: logo, app icon, backdrop, uploads              |
 | `.dev/src/resource/outline/palette.js`              | 4 inputs → token overrides → stylesheet (`tokens()`, `assemble()`) |
@@ -23,7 +23,6 @@ backdrop).
 | `root/usr/libexec/outline/job`                      | detached package worker                                            |
 | `root/usr/share/rpcd/acl.d/luci-theme-outline.json` | ACL                                                                |
 | `root/etc/uci-defaults/30_luci-theme-outline`       | activation + `/etc/config/outline` sections                        |
-| `install.sh`                                        | first installation / removal over SSH                              |
 
 The pages are built like every other resource: `luci-js-compress` runs terser
 over `src/resource/**` (they are excluded from Tailwind's scan in `main.css`).
@@ -47,7 +46,6 @@ would squeeze the CSS inside `ui.js`'s template literal (`.ot *` → `.ot*`).
   branding    logo, icon, favicon, favicon_ico, apple_touch, pwa_192, pwa_512,
               backdrop, rev,
               logo_router, icon_router   ← accent key a baked Router wears
-  updates     repo (optional; default tickcount/luci-theme-outline)
 ```
 
 `header.ut` assembles the override sheet from the committed config with a
@@ -197,23 +195,17 @@ either mode, so muted text keeps AA over any picture; cards and tables take
 
 ## Package
 
-The Outline section: the installed version with the last check (**Check for
-updates**, or **Update** once a newer release is known), **Automatic
-updates**, and **Remove Outline completely**. Its actions run at once; none
-is a staged setting.
-
-Automatic updates are on by default: uci-defaults turns them on (weekly, at a
-time picked once at random, 03:00-05:59) whenever `outline.updates.auto` is
-unset, that is until someone chooses; a router where they were switched off
-keeps them off.
+The Outline section shows the installed version and **Remove Outline
+completely**. Install reviewed local packages manually; this build has no
+updater or update schedule. Upgrade migration removes the old `updates`
+section and Outline's auto-update cron entry while preserving other jobs.
+Removal runs at once, independently of the tab's staged settings.
 
 `job_start` forks `/usr/libexec/outline/job` (which re-runs itself from
-`/tmp`), the page polls `job_status`. Releases resolve as manifest.json → API →
-Atom feed + `expanded_assets` (the API rate-limits CGNAT addresses);
-`manifest.json` is published by the release workflow with a sha256 per
-package. `install.sh` uses the same chain.
+`/tmp`), the page polls `job_status`. Only `uninstall` and `purge` actions
+are accepted; no release lookup, download or installation worker remains.
 
-- **Uninstall** (the job and `install.sh --uninstall`; not offered in LuCI):
+- **Uninstall** (the job; not offered in LuCI):
   LuCI → Bootstrap, `luci.themes.Outline` deleted, package and leftovers
   removed; `/etc/config/outline` and brand images kept.
 - **Remove completely**: the above plus the config and brand images; the page

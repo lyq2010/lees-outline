@@ -5,8 +5,7 @@
 # SKIP_WEB=1 says it is already built.
 # Output: dist/ with the SDK's own file names and dist/sha256sums.txt.
 # The names stay as the SDK writes them (luci-theme-outline_1.1.0-r1_all.ipk,
-# luci-theme-outline-1.1.0-r1.apk): install.sh and the Package page find the
-# package and read its version from them.
+# luci-theme-outline-1.1.0-r1.apk).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -21,6 +20,7 @@ grep -q "\"version\": \"$VERSION\"" "$ROOT/.dev/package.json" || { echo ".dev/pa
 
 [ "${SKIP_WEB:-0}" = 1 ] || (cd "$ROOT/.dev" && pnpm install --frozen-lockfile && pnpm build)
 [ -f "$ROOT/htdocs/luci-static/outline/main.css" ] || { echo "htdocs/ is not built (pnpm build in .dev/)" >&2; exit 1; }
+[ -s "$ROOT/root/usr/lib/lua/luci/i18n/outline.zh-cn.lmo" ] || { echo "Chinese LMO is not built (pnpm build in .dev/)" >&2; exit 1; }
 
 mkdir -p "$OUT"
 build() {

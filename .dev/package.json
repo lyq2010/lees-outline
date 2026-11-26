@@ -1,6 +1,6 @@
 {
   "name": "luci-theme-outline",
-  "version": "1.5.0",
+  "version": "2.0.0",
   "description": "ChatGPT-style LuCI theme for OpenWrt, built with Vite and TailwindCSS",
   "type": "module",
   "scripts": {
@@ -8,7 +8,7 @@
     "test": "node --test tests/*.test.js",
     "setup:router": "luci-theme-setup",
     "build:packages": "scripts/build-packages.sh",
-    "build": "pnpm clean && pnpm gen:tokens && pnpm check:contrast && vite build && pnpm check:colors",
+    "build": "pnpm clean && node scripts/compile-translations.js && pnpm gen:tokens && pnpm check:contrast && vite build && pnpm check:colors",
     "check:colors": "node scripts/check-built-css.js",
     "check:contrast": "node scripts/check-token-contrast.js",
     "gen:tokens": "node scripts/gen-tokens.js",

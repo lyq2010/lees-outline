@@ -6,9 +6,9 @@
 
 **A ChatGPT-style LuCI theme for OpenWrt.**
 
-<a href="https://github.com/tickcount/luci-theme-outline/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/release/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="Latest release" src="https://shieldcn.dev/github/release/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
-<a href="https://github.com/tickcount/luci-theme-outline/actions/workflows/ci.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/ci/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="CI" src="https://shieldcn.dev/github/ci/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
-<a href="https://github.com/tickcount/luci-theme-outline/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/downloads/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="Downloads" src="https://shieldcn.dev/github/downloads/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
+<a href="https://github.com/lyq2010/lees-outline/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/release/lyq2010/lees-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="Latest release" src="https://shieldcn.dev/github/release/lyq2010/lees-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
+<a href="https://github.com/lyq2010/lees-outline/actions/workflows/ci.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/ci/lyq2010/lees-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="CI" src="https://shieldcn.dev/github/ci/lyq2010/lees-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
+<a href="https://github.com/lyq2010/lees-outline/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/downloads/lyq2010/lees-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="Downloads" src="https://shieldcn.dev/github/downloads/lyq2010/lees-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
 <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/license-Apache%202.0.svg?variant=secondary&font=geist&logo=lu:Scale&mode=dark"><img alt="License: Apache 2.0" src="https://shieldcn.dev/badge/license-Apache%202.0.svg?variant=secondary&font=geist&logo=lu:Scale&mode=light"></picture></a>
 <br>
 <a href="https://openwrt.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/OpenWrt-%E2%89%A5%2023.05%20%C2%B7%20ipk%20%C2%B7%20apk.svg?variant=secondary&font=geist&logo=openwrt&mode=dark"><img alt="OpenWrt 23.05 and later" src="https://shieldcn.dev/badge/OpenWrt-%E2%89%A5%2023.05%20%C2%B7%20ipk%20%C2%B7%20apk.svg?variant=secondary&font=geist&logo=openwrt&mode=light"></picture></a>
@@ -32,12 +32,14 @@ including the apps you added, follows it.
   <img src=".github/preview/hero.webp" alt="Outline sign-in in light and dark" width="100%">
 </p>
 
+> 2.0.0 独立维护版，基于 [tickcount/luci-theme-outline v1.5.0](https://github.com/tickcount/luci-theme-outline/tree/v1.5.0)。保留上游许可证与版权；包含 OpenClash 兼容修复和主题简体中文资源，不含主题自主更新器。
+
 ## 🚀 Quick start
 
 1. **Install** on the router (over SSH):
 
    ```sh
-   wget -qO- https://raw.githubusercontent.com/tickcount/luci-theme-outline/master/install.sh | sh
+   wget -qO- https://raw.githubusercontent.com/lyq2010/lees-outline/master/install.sh | sh
    ```
 
 2. **Reload LuCI.** The script makes Outline the active theme.
@@ -88,8 +90,8 @@ including the apps you added, follows it.
       <p>The Outline logo, OpenWrt's, or your own, and one app icon from which every favicon and home-screen size is made. Pictures you no longer use are deleted, to spare the router's flash.</p>
     </td>
     <td valign="top">
-      <h3>📦 Updates from LuCI</h3>
-      <p>Check for updates and install them, or let the router do it every week (on by default), and remove Outline completely, from the theme's settings.</p>
+      <h3>📦 本地安装包</h3>
+      <p>仅手动安装经过核验的本地安装包；没有在线更新器、自动更新或更新入口。</p>
     </td>
   </tr>
 </table>
@@ -139,7 +141,7 @@ the Design field while it says Outline, after ChatGPT and Codex's
 
 | Section        | What it holds                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Outline**    | Check for updates and update; automatic updates (weekly, on by default); remove Outline completely                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Outline**    | 本地版本信息；彻底移除 Outline                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | **Appearance** | Mode (System, Light, Dark); navigation (a docked, floating or inset sidebar, or floating pills or a bar along the top); a backdrop picture, blurred behind the whole window; the logo (Outline, OpenWrt's, or an upload) and one app icon for every favicon and home-screen size; a preset (Outline, ChatGPT and the Codex collection: Absolutely, Ayu, Catppuccin, Dracula, Everforest, GitHub, Gruvbox, Linear, Nord, Rose Pine, Solarized, Tokyo Night, Vercel, …); accent, background and foreground colours; fonts and UI, content and code sizes; contrast; reduce motion; separate light and dark themes |
 
 Changes preview on that page only and are kept with its own
@@ -162,37 +164,16 @@ How it works: [.dev/docs/settings.md](.dev/docs/settings.md).
 > where there is one (Chrome and Edge 105+, Safari 26.2+, Firefox 147+). Other
 > browsers keep classic page loads, with nothing missing.
 
-## 📥 Install
+## 📥 本地安装
+
+主题内没有更新器。一键安装器仅在手动执行时下载并校验发行包；也可从 Release 下载包和校验文件，核对 SHA256 后安装：
 
 ```sh
-wget -qO- https://raw.githubusercontent.com/tickcount/luci-theme-outline/master/install.sh | sh
+apk add --allow-untrusted /tmp/luci-theme-outline-2.0.0-r1.apk
 ```
 
-The script picks the `.ipk` (opkg, OpenWrt 24.10 and earlier) or the `.apk`
-(apk, 25.12 and later) from the latest release, checks it against its checksum,
-installs it and makes Outline the active LuCI theme. Run it again to update.
-
-<details>
-<summary><b>Options and removal</b></summary>
-
-<br>
-
-Pass options after `sh -s --`:
-
-```sh
-wget -qO- https://raw.githubusercontent.com/tickcount/luci-theme-outline/master/install.sh | sh -s -- --uninstall
-```
-
-| Option          | Effect                                                       |
-| --------------- | ------------------------------------------------------------ |
-| `--no-activate` | Install without switching LuCI to Outline                    |
-| `--uninstall`   | Remove the theme; its settings stay in `/etc/config/outline` |
-| `--purge`       | Remove the theme, its settings and uploaded brand images     |
-
-Updates and removal are also in LuCI, in the Outline section of
-<kbd>System</kbd> › <kbd>System</kbd> › <kbd>Language and Style</kbd>.
-
-</details>
+卸载可使用 `apk del luci-theme-outline`，或使用主题设置中的移除功能。
+完整安装、备份及回滚方法见 [.dev/docs/release-2.0.0.md](.dev/docs/release-2.0.0.md)。
 
 <details>
 <summary><b>Build from source</b></summary>
@@ -205,7 +186,7 @@ Updates and removal are also in LuCI, in the Outline section of
 **With Docker**, as the release does:
 
 ```sh
-git clone https://github.com/tickcount/luci-theme-outline.git
+git clone https://github.com/lyq2010/lees-outline.git luci-theme-outline
 cd luci-theme-outline
 .dev/scripts/build-packages.sh        # or: ipk | apk
 ```
@@ -217,7 +198,7 @@ SDK) in Docker, and writes them with `sha256sums.txt` to `dist/`.
 build `.ipk`, 25.12 and later `.apk`):
 
 ```sh
-git clone https://github.com/tickcount/luci-theme-outline.git package/luci-theme-outline
+git clone https://github.com/lyq2010/lees-outline.git package/luci-theme-outline
 (cd package/luci-theme-outline/.dev && pnpm install --frozen-lockfile && pnpm build)
 ./scripts/feeds update -a && ./scripts/feeds install -a
 make menuconfig    # LuCI → Themes → luci-theme-outline

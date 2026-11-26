@@ -6,9 +6,9 @@
 
 **一款 ChatGPT 风格的 OpenWrt LuCI 主题。**
 
-<a href="https://github.com/tickcount/luci-theme-outline/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/release/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="最新版本" src="https://shieldcn.dev/github/release/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
-<a href="https://github.com/tickcount/luci-theme-outline/actions/workflows/ci.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/ci/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="CI" src="https://shieldcn.dev/github/ci/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
-<a href="https://github.com/tickcount/luci-theme-outline/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/downloads/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="下载量" src="https://shieldcn.dev/github/downloads/tickcount/luci-theme-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
+<a href="https://github.com/lyq2010/lees-outline/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/release/lyq2010/lees-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="最新版本" src="https://shieldcn.dev/github/release/lyq2010/lees-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
+<a href="https://github.com/lyq2010/lees-outline/actions/workflows/ci.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/ci/lyq2010/lees-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="CI" src="https://shieldcn.dev/github/ci/lyq2010/lees-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
+<a href="https://github.com/lyq2010/lees-outline/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/downloads/lyq2010/lees-outline.svg?variant=secondary&font=geist&mode=dark"><img alt="下载量" src="https://shieldcn.dev/github/downloads/lyq2010/lees-outline.svg?variant=secondary&font=geist&mode=light"></picture></a>
 <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/license-Apache%202.0.svg?variant=secondary&font=geist&logo=lu:Scale&mode=dark"><img alt="许可证：Apache 2.0" src="https://shieldcn.dev/badge/license-Apache%202.0.svg?variant=secondary&font=geist&logo=lu:Scale&mode=light"></picture></a>
 <br>
 <a href="https://openwrt.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/OpenWrt-%E2%89%A5%2023.05%20%C2%B7%20ipk%20%C2%B7%20apk.svg?variant=secondary&font=geist&logo=openwrt&mode=dark"><img alt="OpenWrt 23.05 及以上" src="https://shieldcn.dev/badge/OpenWrt-%E2%89%A5%2023.05%20%C2%B7%20ipk%20%C2%B7%20apk.svg?variant=secondary&font=geist&logo=openwrt&mode=light"></picture></a>
@@ -31,12 +31,14 @@ Outline 让路由器的 LuCI 看起来、用起来都像 **ChatGPT 的设置页*
   <img src=".github/preview/hero.webp" alt="Outline 登录页，浅色与深色" width="100%">
 </p>
 
+> 2.0.0 独立维护版，基于 [tickcount/luci-theme-outline v1.5.0](https://github.com/tickcount/luci-theme-outline/tree/v1.5.0)。保留上游许可证与版权；包含 OpenClash 兼容修复和主题简体中文资源，不含主题自主更新器。
+
 ## 🚀 快速开始
 
 1. 在路由器上（通过 SSH）**安装**：
 
    ```sh
-   wget -qO- https://raw.githubusercontent.com/tickcount/luci-theme-outline/master/install.sh | sh
+   wget -qO- https://raw.githubusercontent.com/lyq2010/lees-outline/master/install.sh | sh
    ```
 
 2. **刷新 LuCI**。脚本会把 Outline 设为当前主题。
@@ -86,8 +88,8 @@ Outline 让路由器的 LuCI 看起来、用起来都像 **ChatGPT 的设置页*
       <p>使用 Outline 的 Logo、OpenWrt 的，或上传你自己的；一张应用图标即可生成全部 favicon 与主屏幕图标尺寸。不再使用的图片会被删除，节省路由器的存储空间。</p>
     </td>
     <td valign="top">
-      <h3>📦 在 LuCI 中更新</h3>
-      <p>检查并安装更新，或让路由器每周自动更新（默认开启），以及彻底移除 Outline，都在主题的设置中完成。</p>
+      <h3>📦 本地安装包</h3>
+      <p>仅手动安装经过核验的本地安装包；没有在线更新器、自动更新或更新入口。</p>
     </td>
   </tr>
 </table>
@@ -136,7 +138,7 @@ Outline 让路由器的 LuCI 看起来、用起来都像 **ChatGPT 的设置页*
 
 | 部分                   | 内容                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Outline**            | 检查并安装更新；自动更新（每周，默认开启）；彻底移除 Outline                                                                                                                                                                                                                                                                                                                                                                                                               |
+| **Outline**            | 本地版本信息；彻底移除 Outline                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | **Appearance（外观）** | 模式（跟随系统、浅色、深色）；导航（侧边栏：固定、悬浮或内嵌；顶栏：胶囊或横条）；整个窗口后方的模糊背景图；Logo（Outline、OpenWrt 或上传的图片）以及一张生成全部 favicon 与主屏幕图标的应用图标；主题预设（Outline、ChatGPT 以及 Codex 系列：Absolutely、Ayu、Catppuccin、Dracula、Everforest、GitHub、Gruvbox、Linear、Nord、Rose Pine、Solarized、Tokyo Night、Vercel……）；强调色、背景色与前景色；字体以及界面、内容、代码字号；对比度；减少动效；浅色与深色可分别设置 |
 
 修改只在设置页预览，通过 LuCI 自带的 <kbd>保存</kbd> 或 <kbd>保存并应用</kbd> 生效。
@@ -157,35 +159,16 @@ Outline 让路由器的 LuCI 看起来、用起来都像 **ChatGPT 的设置页*
 > [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API)
 > （Chrome 与 Edge 105+、Safari 26.2+、Firefox 147+）。其他浏览器保持传统整页加载，功能完全不受影响。
 
-## 📥 安装
+## 📥 本地安装
+
+主题内没有更新器。一键安装器仅在手动执行时下载并校验发行包；也可从 Release 下载包和校验文件，核对 SHA256 后安装：
 
 ```sh
-wget -qO- https://raw.githubusercontent.com/tickcount/luci-theme-outline/master/install.sh | sh
+apk add --allow-untrusted /tmp/luci-theme-outline-2.0.0-r1.apk
 ```
 
-脚本会从最新 Release 中选择 `.ipk`（opkg，OpenWrt 24.10 及以下）或 `.apk`（apk，25.12 起），
-校验其校验和，安装后把 Outline 设为当前 LuCI 主题。再次运行即可更新。
-
-<details>
-<summary><b>选项与卸载</b></summary>
-
-<br>
-
-选项写在 `sh -s --` 之后：
-
-```sh
-wget -qO- https://raw.githubusercontent.com/tickcount/luci-theme-outline/master/install.sh | sh -s -- --uninstall
-```
-
-| 选项            | 作用                                       |
-| --------------- | ------------------------------------------ |
-| `--no-activate` | 安装但不把 LuCI 切换到 Outline             |
-| `--uninstall`   | 卸载主题；设置保留在 `/etc/config/outline` |
-| `--purge`       | 卸载主题，并删除其设置与上传的品牌图片     |
-
-更新和移除也可以在 LuCI 中完成：<kbd>系统</kbd> › <kbd>系统</kbd> › <kbd>语言和界面</kbd> 的 Outline 部分。
-
-</details>
+卸载可使用 `apk del luci-theme-outline`，或使用主题设置中的移除功能。
+完整安装、备份及回滚方法见 [.dev/docs/release-2.0.0.md](.dev/docs/release-2.0.0.md)。
 
 <details>
 <summary><b>从源码构建</b></summary>
@@ -197,7 +180,7 @@ wget -qO- https://raw.githubusercontent.com/tickcount/luci-theme-outline/master/
 **使用 Docker**，与发布流程相同：
 
 ```sh
-git clone https://github.com/tickcount/luci-theme-outline.git
+git clone https://github.com/lyq2010/lees-outline.git luci-theme-outline
 cd luci-theme-outline
 .dev/scripts/build-packages.sh        # 或：ipk | apk
 ```
@@ -208,7 +191,7 @@ cd luci-theme-outline
 **在你自己的源码树或 SDK 中**（需已安装 feeds；24.10 及以下构建 `.ipk`，25.12 起构建 `.apk`）：
 
 ```sh
-git clone https://github.com/tickcount/luci-theme-outline.git package/luci-theme-outline
+git clone https://github.com/lyq2010/lees-outline.git package/luci-theme-outline
 (cd package/luci-theme-outline/.dev && pnpm install --frozen-lockfile && pnpm build)
 ./scripts/feeds update -a && ./scripts/feeds install -a
 make menuconfig    # LuCI → Themes → luci-theme-outline

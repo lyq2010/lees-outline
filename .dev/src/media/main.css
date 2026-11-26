@@ -18,7 +18,7 @@
    Nothing here renders markup, so none of it belongs in the scan. */
 @source not "../../vite.config.ts";
 @source not "../../scripts/*.client.js";
-@source not "../../tests/*.js";
+@source not "../../tests/**/*";
 @source not "../../docs/**/*";
 /* The theme's settings (System › Language and Style, embedded by the
    admin-system-system patch) style themselves (ot-* classes in

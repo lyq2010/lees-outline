@@ -23,7 +23,9 @@
 	// field: say so in it, and offer the arrow at once.
 	const pw_unset = (getspnam(duser ?? 'root')?.pwdp == '');
 -%}
-{% include('header', { blank_page: true }) %}
+{# The sign-in uses vanilla JS. The core header would boot authenticated
+   LuCI preload modules before there is a session and fail their UCI RPCs. #}
+{% include('themes/outline/header', { blank_page: true }) %}
 {#
  One centred column (after Family's sign-in), whose states swap inside it:
  password → signed in. The server renders the password state, so the
@@ -54,13 +56,13 @@
 						<svg class="auth-badge" data-status="redirecting" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
 						<svg class="auth-badge" data-status="connected" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
 					</span>
-					<h1 class="auth-title" id="auth-title">Welcome to {{ hostname }}</h1>
+					<h1 class="auth-title" id="auth-title">{{ sprintf(_('Welcome to %s'), hostname) }}</h1>
 					{#- The line under the title carries the page's state: what is
 					    being managed, "Redirecting" (from the site root), "Loading
 					    view…" (signed in), cross-faded (login.css). -#}
 					<p class="auth-sub" role="status">
-						<span data-status="form">Log in to manage {{ version.distname }} {{ version.distversion }}.</span>
-						<span class="auth-shimmer" data-status="redirecting">Redirecting</span>
+						<span data-status="form">{{ sprintf(_('Log in to manage %s %s.'), version.distname, version.distversion) }}</span>
+						<span class="auth-shimmer" data-status="redirecting">{{ _('Redirecting') }}</span>
 						<span class="auth-shimmer" data-status="connected">{{ _('Loading view…') }}</span>
 					</p>
 				</div>
@@ -98,7 +100,7 @@
 					    once something is typed, cross-faded. -#}
 					<p class="auth-note">
 						{% if (pw_unset): %}
-						<span>No password is set yet: continue, then set one under System › Administration.</span>
+						<span>{{ _('No password is set yet: continue, then set one under System › Administration.') }}</span>
 						{% else %}
 						<span class="auth-note-empty">Use the password of the router's root account.</span>
 						<span class="auth-note-value">You'll stay signed in until you log out.</span>
@@ -380,4 +382,4 @@
 })();
 </script>
 
-{% include('footer', { blank_page: true }) %}
+{% include('themes/outline/footer', { blank_page: true }) %}

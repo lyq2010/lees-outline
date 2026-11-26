@@ -90,6 +90,7 @@ jobs:
             root/usr/libexec/outline/brand-prune \
             root/etc/uci-defaults/30_luci-theme-outline \
             .dev/scripts/*.sh
+          sh .dev/tests/install.test.sh
 
   package:
     name: Package checks
@@ -110,4 +111,5 @@ jobs:
         run: |
           v="$(sed -n 's/^PKG_VERSION:=//p' Makefile)"
           grep -q "\"version\": \"$v\"" .dev/package.json
+          grep -q "^VERSION=$v$" install.sh
           echo "Version $v"
