@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { execFileSync } from "node:child_process";
 import { root, src } from "./settings-load.js";
 
 function walk(dir, out = []) {
@@ -16,7 +17,7 @@ const js = walk(join(src, "outline")).filter((f) => f.endsWith(".js"));
 
 test("every LuCI module parses as a function body", () => {
   for (const f of js) {
-    const src = readFileSync(f, "utf8");
+    const src = readFileSync(f, "utf8").replace(/\r\n/g, "\n");
     assert.doesNotThrow(() => new Function(src), f);
     assert.match(src, /^(["'])use strict\1;\n\1require /, f);
     assert.match(src, /\nreturn (baseclass|view)\.extend\(/, f);
@@ -55,8 +56,15 @@ test("the ACL and rpcd agree on the rpc methods the modules call", () => {
 test("the job worker only accepts fixed actions", () => {
   const job = readFileSync(join(root, "root/usr/libexec/outline/job"), "utf8");
   assert.match(job, /\*\) fail invalid ;;/);
-  assert.ok(
-    statSync(join(root, "root/usr/libexec/outline/job")).mode & 0o100,
-    "job must be executable",
-  );
+  const executable =
+    process.platform === "win32"
+      ? execFileSync(
+          "git",
+          ["ls-files", "--stage", "--", "root/usr/libexec/outline/job"],
+          { cwd: root, encoding: "utf8" },
+        ).startsWith("100755 ")
+      : Boolean(
+          statSync(join(root, "root/usr/libexec/outline/job")).mode & 0o100,
+        );
+  assert.ok(executable, "job must be executable in the deployed Git tree");
 });
